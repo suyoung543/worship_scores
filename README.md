@@ -30,3 +30,4 @@
 - `lib/convert.ts` — 브라우저에서 업로드 파일을 A4 세로 JPEG 페이지로 변환 (pdf.js + canvas)
 - `lib/actions.ts` — 로그인/콘티/곡/업로드 서버 액션
 - `lib/pdf.ts`, `app/api/**/pdf/route.ts` — 저장된 페이지 이미지를 PDF로 합쳐서 내려주는 라우트
+- `app/api/cron/keepalive/route.ts`, `vercel.json`의 `crons` — Supabase 무료 플랜 일시정지 방지용 하루 1회 호출

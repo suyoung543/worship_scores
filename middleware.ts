@@ -18,5 +18,9 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   // /login, 정적 파일, next 내부 경로를 제외한 모든 경로를 로그인 필수로 보호합니다.
-  matcher: ["/((?!login|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|pdf.worker.min.mjs).*)"],
+  // api/cron은 Vercel Cron이 로그인 쿠키 없이 호출하므로 제외합니다.
+  // (해당 라우트는 CRON_SECRET 헤더로 직접 보호합니다 — app/api/cron/keepalive/route.ts)
+  matcher: [
+    "/((?!login|api/cron|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|pdf.worker.min.mjs).*)",
+  ],
 };
